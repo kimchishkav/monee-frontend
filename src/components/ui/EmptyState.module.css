@@ -1,0 +1,16 @@
+.wrapper {
+  text-align: center;
+  padding: var(--space-5) var(--space-3);
+  color: var(--color-text-secondary);
+}
+
+.title {
+  font-weight: 600;
+  margin: 0 0 var(--space-1);
+  color: var(--color-text);
+}
+
+.description {
+  margin: 0;
+  font-size: 0.9rem;
+}

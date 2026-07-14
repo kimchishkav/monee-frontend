@@ -1,0 +1,21 @@
+.wrapper {
+  margin-bottom: var(--space-4);
+}
+
+.title {
+  margin: 0 0 4px;
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.heart {
+  flex-shrink: 0;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+}

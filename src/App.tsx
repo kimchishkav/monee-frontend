@@ -1,0 +1,37 @@
+import { Navigate, Route, Routes } from "react-router-dom";
+import { useTheme } from "./hooks/useTheme";
+import { ProtectedRoute } from "./components/layout/ProtectedRoute";
+import { PublicOnlyRoute } from "./components/layout/PublicOnlyRoute";
+import { AppLayout } from "./components/layout/AppLayout";
+import { LoginPage } from "./features/auth/LoginPage";
+import { RegisterPage } from "./features/auth/RegisterPage";
+import { DashboardPage } from "./features/dashboard/DashboardPage";
+import { AccountsPage } from "./features/accounts/AccountsPage";
+import { TransactionsPage } from "./features/transactions/TransactionsPage";
+import { StatisticsPage } from "./features/statistics/StatisticsPage";
+import { ProfilePage } from "./features/profile/ProfilePage";
+
+export default function App() {
+  useTheme();
+
+  return (
+    <Routes>
+      <Route element={<PublicOnlyRoute />}>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
+      </Route>
+
+      <Route element={<ProtectedRoute />}>
+        <Route element={<AppLayout />}>
+          <Route path="/dashboard" element={<DashboardPage />} />
+          <Route path="/accounts" element={<AccountsPage />} />
+          <Route path="/transactions" element={<TransactionsPage />} />
+          <Route path="/statistics" element={<StatisticsPage />} />
+          <Route path="/profile" element={<ProfilePage />} />
+        </Route>
+      </Route>
+
+      <Route path="*" element={<Navigate to="/dashboard" replace />} />
+    </Routes>
+  );
+}

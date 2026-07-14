@@ -1,0 +1,69 @@
+.wrapper {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-bg-gradient);
+  padding: var(--space-3);
+  overflow: hidden;
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.blobPurple {
+  width: 340px;
+  height: 340px;
+  top: -80px;
+  left: -100px;
+  background: radial-gradient(circle at 30% 30%, var(--color-primary), transparent 70%);
+}
+
+.blobPink {
+  width: 280px;
+  height: 280px;
+  bottom: -90px;
+  right: -80px;
+  background: radial-gradient(circle at 60% 60%, var(--color-accent), transparent 70%);
+}
+
+.card {
+  position: relative;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 60px -20px rgba(91, 79, 224, 0.25);
+  padding: var(--space-5);
+  width: 100%;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.logo {
+  font-size: 1.6rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  width: fit-content;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.subtitle {
+  margin: -8px 0 0;
+  color: var(--color-text-secondary);
+  font-size: 0.9rem;
+}

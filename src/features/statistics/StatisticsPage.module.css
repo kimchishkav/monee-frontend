@@ -1,0 +1,36 @@
+.summaryRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.summaryCard {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.summaryLabel {
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+}
+
+.summaryValueIncome {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--color-success);
+}
+
+.summaryValueExpense {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: var(--color-danger);
+}
+
+.chartsRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
