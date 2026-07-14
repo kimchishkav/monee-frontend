@@ -17,7 +17,7 @@ export function BalanceByType({ accounts }: BalanceByTypeProps) {
       <h3>Баланс по типам счетов</h3>
       <div className={styles.grid}>
         {ACCOUNT_TYPES.map((type) => {
-          const typeAccounts = accounts.filter((a) => a.type === type);
+          const typeAccounts = accounts.filter((a) => a.type === type && !a.isFrozen);
           const total = typeAccounts.reduce((sum, a) => sum + a.balance, 0);
           const icon = ACCOUNT_TYPE_ICONS[type];
 
@@ -27,7 +27,7 @@ export function BalanceByType({ accounts }: BalanceByTypeProps) {
               <div>
                 <div className={styles.label}>{ACCOUNT_TYPE_LABELS[type]}</div>
                 <div className={styles.value}>{format(total)}</div>
-                <div className={styles.count}>{typeAccounts.length} счетов</div>
+                <div className={styles.count}>{typeAccounts.length} активных счетов</div>
               </div>
             </div>
           );
