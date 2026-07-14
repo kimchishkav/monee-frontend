@@ -1,5 +1,6 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import {
+  ArrowLeftRight,
   CreditCard,
   Heart,
   LayoutDashboard,
@@ -19,6 +20,7 @@ const links: { to: string; label: string; icon: LucideIcon }[] = [
   { to: "/accounts", label: "Счета", icon: CreditCard },
   { to: "/transactions", label: "Операции", icon: ListChecks },
   { to: "/statistics", label: "Статистика", icon: PieChart },
+  { to: "/converter", label: "Конвертер", icon: ArrowLeftRight },
   { to: "/profile", label: "Профиль", icon: User },
 ];
 
