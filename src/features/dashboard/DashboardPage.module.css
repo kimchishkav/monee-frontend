@@ -17,6 +17,10 @@
   gap: var(--space-3);
 }
 
+.typeRow {
+  margin-top: var(--space-3);
+}
+
 @media (max-width: 780px) {
   .bottomRow {
     grid-template-columns: 1fr;

@@ -2,6 +2,7 @@ import { Heart, Lock, PieChart, TrendingDown, TrendingUp, Wallet } from "lucide-
 import { useGetDashboardQuery } from "../../api/dashboardApi";
 import { useListAccountsQuery } from "../../api/accountsApi";
 import { useCurrencyFormatter } from "../../hooks/useCurrencyFormatter";
+import { BalanceByType } from "./components/BalanceByType";
 import { DashboardGreeting } from "./components/DashboardGreeting";
 import { ExpensesByDayChart } from "./components/ExpensesByDayChart";
 import { LastTransactionsList } from "./components/LastTransactionsList";
@@ -79,6 +80,12 @@ export function DashboardPage() {
         <ExpensesByDayChart data={data.expensesByDay} />
         <LastTransactionsList transactions={data.lastTransactions} />
       </div>
+
+      {accounts && accounts.length > 0 && (
+        <div className={styles.typeRow}>
+          <BalanceByType accounts={accounts} />
+        </div>
+      )}
     </div>
   );
 }
