@@ -19,37 +19,41 @@ export function AccountRow({ account, onEdit, onDelete, onFreeze, onUnfreeze }: 
 
   return (
     <div className={styles.row}>
-      <IconAvatar icon={icon.icon} bg={icon.bg} color={icon.color} size={44} />
+      <div className={styles.mainLine}>
+        <IconAvatar icon={icon.icon} bg={icon.bg} color={icon.color} size={44} />
 
-      <div className={styles.info}>
-        <div className={styles.nameLine}>
-          <span className={styles.name}>{account.name}</span>
-          {account.isFrozen && <span className={styles.badge}>Заморожен</span>}
-        </div>
-        <div className={styles.type}>
-          {ACCOUNT_TYPE_LABELS[account.type]}
-          {account.notes && <span className={styles.notes}> · {account.notes}</span>}
+        <div className={styles.info}>
+          <div className={styles.nameLine}>
+            <span className={styles.name}>{account.name}</span>
+            {account.isFrozen && <span className={styles.badge}>Заморожен</span>}
+          </div>
+          <div className={styles.type}>
+            {ACCOUNT_TYPE_LABELS[account.type]}
+            {account.notes && <span className={styles.notes}> · {account.notes}</span>}
+          </div>
         </div>
       </div>
 
-      <div className={styles.balance}>{format(account.balance)}</div>
+      <div className={styles.footer}>
+        <div className={styles.balance}>{format(account.balance)}</div>
 
-      <div className={styles.actions}>
-        <button className={styles.iconButton} title="Изменить" onClick={onEdit}>
-          <Pencil size={16} />
-        </button>
-        {account.isFrozen ? (
-          <button className={styles.iconButton} title="Разморозить" onClick={onUnfreeze}>
-            <Unlock size={16} />
+        <div className={styles.actions}>
+          <button className={styles.iconButton} title="Изменить" onClick={onEdit}>
+            <Pencil size={16} />
           </button>
-        ) : (
-          <button className={styles.iconButton} title="Заморозить" onClick={onFreeze}>
-            <Snowflake size={16} />
+          {account.isFrozen ? (
+            <button className={styles.iconButton} title="Разморозить" onClick={onUnfreeze}>
+              <Unlock size={16} />
+            </button>
+          ) : (
+            <button className={styles.iconButton} title="Заморозить" onClick={onFreeze}>
+              <Snowflake size={16} />
+            </button>
+          )}
+          <button className={styles.iconButtonDanger} title="Удалить" onClick={onDelete}>
+            <Trash2 size={16} />
           </button>
-        )}
-        <button className={styles.iconButtonDanger} title="Удалить" onClick={onDelete}>
-          <Trash2 size={16} />
-        </button>
+        </div>
       </div>
     </div>
   );
