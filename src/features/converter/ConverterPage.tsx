@@ -1,12 +1,7 @@
 import { useMemo, useState } from "react";
 import { useAppSelector } from "../../app/hooks";
 import { useGetRatesQuery } from "../../api/currencyApi";
-import {
-  CONVERTER_CURRENCIES,
-  CONVERTER_TARGET_CURRENCIES,
-  CURRENCY_LABELS,
-  type ConverterCurrency,
-} from "../../constants/converterCurrencies";
+import { CONVERTER_CURRENCIES, CURRENCY_LABELS, type ConverterCurrency } from "../../constants/converterCurrencies";
 import { Card } from "../../components/ui/Card";
 import { Input } from "../../components/ui/Input";
 import { Select } from "../../components/ui/Select";
@@ -38,11 +33,14 @@ export function ConverterPage() {
 
   const results = useMemo(() => {
     if (!data) return [];
-    return CONVERTER_TARGET_CURRENCIES.map((currency) => ({
+    // Show every supported currency except the one being converted from —
+    // switching "from" moves that currency out of the results and brings
+    // whichever one it replaced back in.
+    return CONVERTER_CURRENCIES.filter((currency) => currency !== from).map((currency) => ({
       currency,
       value: (data.rates[currency] ?? 0) * numericAmount,
     }));
-  }, [data, numericAmount]);
+  }, [data, numericAmount, from]);
 
   return (
     <div>

@@ -2,9 +2,6 @@ export const CONVERTER_CURRENCIES = ["USD", "EUR", "GBP", "KZT", "RUB", "KRW", "
 
 export type ConverterCurrency = (typeof CONVERTER_CURRENCIES)[number];
 
-// Fixed set of currencies always shown as conversion results.
-export const CONVERTER_TARGET_CURRENCIES: ConverterCurrency[] = ["USD", "KRW", "RUB", "UZS", "KGS"];
-
 export const CURRENCY_LABELS: Record<ConverterCurrency, string> = {
   USD: "Доллар США",
   EUR: "Евро",
