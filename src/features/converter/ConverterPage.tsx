@@ -1,19 +1,24 @@
 import { useMemo, useState } from "react";
 import { useAppSelector } from "../../app/hooks";
 import { useGetRatesQuery } from "../../api/currencyApi";
-import { CONVERTER_CURRENCIES, CURRENCY_LABELS, type ConverterCurrency } from "../../constants/converterCurrencies";
+import {
+  CONVERTER_CURRENCIES,
+  CURRENCY_LABELS,
+  CURRENCY_SYMBOLS,
+  type ConverterCurrency,
+} from "../../constants/converterCurrencies";
 import { Card } from "../../components/ui/Card";
 import { Input } from "../../components/ui/Input";
 import { Select } from "../../components/ui/Select";
 import { Spinner } from "../../components/ui/Spinner";
 import styles from "./ConverterPage.module.css";
 
-function formatAmount(amount: number, currency: string): string {
-  return new Intl.NumberFormat(undefined, {
-    style: "currency",
-    currency,
+function formatAmount(amount: number, currency: ConverterCurrency): string {
+  const number = new Intl.NumberFormat(undefined, {
     maximumFractionDigits: amount >= 1000 ? 0 : 2,
   }).format(amount);
+  const { symbol, position } = CURRENCY_SYMBOLS[currency];
+  return position === "prefix" ? `${symbol}${number}` : `${number} ${symbol}`;
 }
 
 function isConverterCurrency(value: string): value is ConverterCurrency {
@@ -65,7 +70,7 @@ export function ConverterPage() {
           >
             {CONVERTER_CURRENCIES.map((currency) => (
               <option key={currency} value={currency}>
-                {currency} — {CURRENCY_LABELS[currency]}
+                {CURRENCY_SYMBOLS[currency].symbol} — {CURRENCY_LABELS[currency]}
               </option>
             ))}
           </Select>
@@ -85,7 +90,7 @@ export function ConverterPage() {
               <Card key={result.currency} className={styles.resultCard}>
                 <div className={styles.resultLabel}>{CURRENCY_LABELS[result.currency]}</div>
                 <div className={styles.resultValue}>{formatAmount(result.value, result.currency)}</div>
-                <div className={styles.resultCode}>{result.currency}</div>
+                <div className={styles.resultCode}>{CURRENCY_SYMBOLS[result.currency].symbol}</div>
               </Card>
             ))}
           </div>
