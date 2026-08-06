@@ -14,6 +14,7 @@ export interface UpdateAccountInput {
   name?: string;
   type?: AccountType;
   notes?: string | null;
+  balance?: number;
 }
 
 export const accountsApi = baseApi.injectEndpoints({
@@ -32,7 +33,12 @@ export const accountsApi = baseApi.injectEndpoints({
     }),
     updateAccount: builder.mutation<Account, UpdateAccountInput>({
       query: ({ id, ...body }) => ({ url: `/accounts/${id}`, method: "PATCH", body }),
-      invalidatesTags: (_result, _error, { id }) => [{ type: "Account", id }, { type: "Account", id: "LIST" }],
+      invalidatesTags: (_result, _error, { id }) => [
+        { type: "Account", id },
+        { type: "Account", id: "LIST" },
+        "Dashboard",
+        "Statistics",
+      ],
     }),
     deleteAccount: builder.mutation<void, number>({
       query: (id) => ({ url: `/accounts/${id}`, method: "DELETE" }),

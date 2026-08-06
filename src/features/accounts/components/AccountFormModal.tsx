@@ -40,7 +40,13 @@ export function AccountFormModal({ open, onClose, account }: AccountFormModalPro
     e.preventDefault();
     try {
       if (isEdit && account) {
-        await updateAccount({ id: account.id, name, type, notes: notes || null }).unwrap();
+        await updateAccount({
+          id: account.id,
+          name,
+          type,
+          notes: notes || null,
+          balance: Number(initialBalance),
+        }).unwrap();
         showToast("Счёт обновлён");
       } else {
         await createAccount({
@@ -72,17 +78,15 @@ export function AccountFormModal({ open, onClose, account }: AccountFormModalPro
             </option>
           ))}
         </Select>
-        {!isEdit && (
-          <Input
-            id="account-balance"
-            type="number"
-            step="0.01"
-            label="Начальный баланс"
-            value={initialBalance}
-            onChange={(e) => setInitialBalance(e.target.value)}
-            required
-          />
-        )}
+        <Input
+          id="account-balance"
+          type="number"
+          step="0.01"
+          label={isEdit ? "Баланс" : "Начальный баланс"}
+          value={initialBalance}
+          onChange={(e) => setInitialBalance(e.target.value)}
+          required
+        />
         <Input id="account-notes" label="Заметки" value={notes} onChange={(e) => setNotes(e.target.value)} />
         <Button type="submit" disabled={isLoading}>
           {isLoading ? "Сохраняем..." : isEdit ? "Сохранить" : "Создать"}

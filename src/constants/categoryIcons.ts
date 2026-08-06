@@ -32,7 +32,7 @@ const CATEGORY_ICONS: Record<string, CategoryIcon> = {
   Еда: { icon: UtensilsCrossed, bg: "var(--color-accent-light)", color: "var(--color-accent)" },
   Транспорт: { icon: Bus, bg: "var(--color-primary-light)", color: "var(--color-primary)" },
   Одежда: { icon: Shirt, bg: "var(--color-accent-light)", color: "var(--color-accent)" },
-  Здоровье: { icon: HeartPulse, bg: "var(--color-mint-light)", color: "var(--color-mint)" },
+  "Красота и здоровье": { icon: HeartPulse, bg: "var(--color-mint-light)", color: "var(--color-mint)" },
   Развлечения: { icon: Clapperboard, bg: "var(--color-primary-light)", color: "var(--color-primary)" },
   Образование: { icon: GraduationCap, bg: "var(--color-primary-light)", color: "var(--color-primary)" },
   Коммуналка: { icon: Zap, bg: "var(--color-warning-light)", color: "var(--color-warning)" },
