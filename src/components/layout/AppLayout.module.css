@@ -22,4 +22,9 @@
   .shell {
     flex-direction: column;
   }
+
+  /* Leave room for the bottom menu. */
+  .content {
+    padding: var(--space-3) var(--space-3) calc(96px + env(safe-area-inset-bottom));
+  }
 }

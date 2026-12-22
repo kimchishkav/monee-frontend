@@ -23,3 +23,12 @@
 .error {
   background: var(--color-danger);
 }
+
+/* Above the bottom menu on phones. */
+@media (max-width: 720px) {
+  .container {
+    left: var(--space-3);
+    right: var(--space-3);
+    bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+}

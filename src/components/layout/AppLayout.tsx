@@ -1,5 +1,6 @@
 import { Outlet } from "react-router-dom";
 import { Sidebar } from "./Sidebar";
+import { MobileNav } from "./MobileNav";
 import { Topbar } from "./Topbar";
 import styles from "./AppLayout.module.css";
 
@@ -13,6 +14,7 @@ export function AppLayout() {
           <Outlet />
         </main>
       </div>
+      <MobileNav />
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Bell, ChevronDown, ChevronRight, LogOut, Settings } from "lucide-react";
+import { Bell, ChevronDown, ChevronRight, Heart, LogOut, Settings } from "lucide-react";
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
 import { loggedOut } from "../../features/auth/authSlice";
 import { baseApi } from "../../api/baseApi";
@@ -31,6 +31,9 @@ export function Topbar() {
 
   return (
     <header className={styles.topbar}>
+      <div className={styles.logo}>
+        <Heart size={20} fill="var(--color-accent)" strokeWidth={0} /> monee
+      </div>
       <button className={styles.bell} type="button" aria-label="Уведомления">
         <Bell size={18} />
       </button>
