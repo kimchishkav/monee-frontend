@@ -3,6 +3,7 @@ import { Sidebar } from "./Sidebar";
 import { MobileNav } from "./MobileNav";
 import { QuickAdd } from "./QuickAdd";
 import { LimitWatcher } from "./LimitWatcher";
+import { SessionRefresher } from "./SessionRefresher";
 import { Topbar } from "./Topbar";
 import styles from "./AppLayout.module.css";
 
@@ -18,6 +19,7 @@ export function AppLayout() {
       </div>
       <QuickAdd />
       <LimitWatcher />
+      <SessionRefresher />
       <MobileNav />
     </div>
   );

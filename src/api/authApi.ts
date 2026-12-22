@@ -25,6 +25,9 @@ export const authApi = baseApi.injectEndpoints({
     login: builder.mutation<AuthResponse, LoginInput>({
       query: (body) => ({ url: "/auth/login", method: "POST", body }),
     }),
+    refreshSession: builder.mutation<AuthResponse, void>({
+      query: () => ({ url: "/auth/refresh", method: "POST" }),
+    }),
     getMe: builder.query<{ user: User }, void>({
       query: () => "/auth/me",
       providesTags: ["Profile"],
@@ -32,4 +35,4 @@ export const authApi = baseApi.injectEndpoints({
   }),
 });
 
-export const { useRegisterMutation, useLoginMutation, useGetMeQuery } = authApi;
+export const { useRegisterMutation, useLoginMutation, useRefreshSessionMutation, useGetMeQuery } = authApi;

@@ -3,6 +3,7 @@ import { AvatarUploader } from "./components/AvatarUploader";
 import { ProfileForm } from "./components/ProfileForm";
 import { ThemeToggle } from "./components/ThemeToggle";
 import { ExportCard } from "./components/ExportCard";
+import { PinCard } from "../pin/PinCard";
 import { Card } from "../../components/ui/Card";
 import { Spinner } from "../../components/ui/Spinner";
 import { ErrorState } from "../../components/ui/ErrorState";
@@ -30,6 +31,10 @@ export function ProfilePage() {
         <Card className={styles.card}>
           <h3>Оформление</h3>
           <ThemeToggle />
+        </Card>
+        <Card className={styles.card}>
+          <h3>Код на вход</h3>
+          <PinCard />
         </Card>
         <Card className={styles.card}>
           <h3>Мои данные</h3>

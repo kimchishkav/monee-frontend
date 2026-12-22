@@ -12,6 +12,8 @@ interface AuthState {
   token: string | null;
   user: User | null;
   isAuthenticated: boolean;
+  /** Signed in with the password just now, so the PIN is not asked again. Not saved. */
+  freshLogin: boolean;
 }
 
 function loadStoredAuth(): StoredAuth | null {
@@ -30,6 +32,7 @@ const initialState: AuthState = {
   token: stored?.token ?? null,
   user: stored?.user ?? null,
   isAuthenticated: Boolean(stored?.token),
+  freshLogin: false,
 };
 
 const authSlice = createSlice({
@@ -40,6 +43,14 @@ const authSlice = createSlice({
       state.token = action.payload.token;
       state.user = action.payload.user;
       state.isAuthenticated = true;
+      state.freshLogin = true;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(action.payload));
+    },
+    tokenRefreshed(state, action: PayloadAction<{ token: string; user: User }>) {
+      // Ignore an answer that arrives after logging out.
+      if (!state.token) return;
+      state.token = action.payload.token;
+      state.user = action.payload.user;
       localStorage.setItem(STORAGE_KEY, JSON.stringify(action.payload));
     },
     userUpdated(state, action: PayloadAction<User>) {
@@ -52,10 +63,11 @@ const authSlice = createSlice({
       state.token = null;
       state.user = null;
       state.isAuthenticated = false;
+      state.freshLogin = false;
       localStorage.removeItem(STORAGE_KEY);
     },
   },
 });
 
-export const { credentialsReceived, userUpdated, loggedOut } = authSlice.actions;
+export const { credentialsReceived, tokenRefreshed, userUpdated, loggedOut } = authSlice.actions;
 export default authSlice.reducer;

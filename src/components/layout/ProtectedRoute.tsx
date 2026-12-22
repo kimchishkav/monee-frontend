@@ -1,5 +1,6 @@
 import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { useAppSelector } from "../../app/hooks";
+import { PinLock } from "../../features/pin/PinLock";
 
 export function ProtectedRoute() {
   const isAuthenticated = useAppSelector((state) => state.auth.isAuthenticated);
@@ -9,5 +10,9 @@ export function ProtectedRoute() {
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
 
-  return <Outlet />;
+  return (
+    <PinLock>
+      <Outlet />
+    </PinLock>
+  );
 }
