@@ -11,6 +11,7 @@ import { TransactionsPage } from "./features/transactions/TransactionsPage";
 import { StatisticsPage } from "./features/statistics/StatisticsPage";
 import { ProfilePage } from "./features/profile/ProfilePage";
 import { ConverterPage } from "./features/converter/ConverterPage";
+import { PaymentsPage } from "./features/payments/PaymentsPage";
 
 export default function App() {
   useTheme();
@@ -27,6 +28,7 @@ export default function App() {
           <Route path="/dashboard" element={<DashboardPage />} />
           <Route path="/accounts" element={<AccountsPage />} />
           <Route path="/transactions" element={<TransactionsPage />} />
+          <Route path="/payments" element={<PaymentsPage />} />
           <Route path="/statistics" element={<StatisticsPage />} />
           <Route path="/converter" element={<ConverterPage />} />
           <Route path="/profile" element={<ProfilePage />} />

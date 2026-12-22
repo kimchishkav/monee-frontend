@@ -21,6 +21,14 @@
   margin-top: var(--space-3);
 }
 
+.typeRow:empty {
+  display: none;
+}
+
+.typeRow + .bottomRow {
+  margin-top: var(--space-3);
+}
+
 @media (max-width: 780px) {
   .bottomRow {
     grid-template-columns: 1fr;

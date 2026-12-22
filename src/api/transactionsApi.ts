@@ -52,6 +52,7 @@ export const transactionsApi = baseApi.injectEndpoints({
     deleteTransaction: builder.mutation<void, number>({
       query: (id) => ({ url: `/transactions/${id}`, method: "DELETE" }),
       invalidatesTags: [
+        "Recurring",
         { type: "Transaction", id: "LIST" },
         { type: "Account", id: "LIST" },
         "Dashboard",

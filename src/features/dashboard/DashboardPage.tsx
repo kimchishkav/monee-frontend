@@ -7,6 +7,7 @@ import { DashboardGreeting } from "./components/DashboardGreeting";
 import { ExpensesByDayChart } from "./components/ExpensesByDayChart";
 import { LastTransactionsList } from "./components/LastTransactionsList";
 import { SpendingLimitBanner } from "./components/SpendingLimitBanner";
+import { UpcomingPayments } from "./components/UpcomingPayments";
 import { StatCard } from "../../components/ui/StatCard";
 import { ErrorState } from "../../components/ui/ErrorState";
 import { Spinner } from "../../components/ui/Spinner";
@@ -75,6 +76,10 @@ export function DashboardPage() {
           bg="var(--color-primary-light)"
           color="var(--color-primary)"
         />
+      </div>
+
+      <div className={styles.typeRow}>
+        <UpcomingPayments />
       </div>
 
       <div className={styles.bottomRow}>
