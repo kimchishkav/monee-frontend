@@ -34,6 +34,7 @@ export interface Transaction {
   note: string | null;
   date: string;
   createdAt: string;
+  isDebt: boolean;
 }
 
 export interface DashboardData {

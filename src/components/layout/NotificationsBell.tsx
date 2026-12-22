@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Bell } from "lucide-react";
 import { useListLimitsQuery } from "../../api/limitsApi";
+import { useListDebtsQuery } from "../../api/debtsApi";
 import { localToday, useListRecurringQuery } from "../../api/recurringApi";
 import { useCurrencyFormatter } from "../../hooks/useCurrencyFormatter";
 import { limitLevel } from "../../features/limits/limitLevel";
@@ -14,6 +15,7 @@ export function NotificationsBell() {
   const today = localToday();
   const { data: limits = [] } = useListLimitsQuery();
   const { data: payments = [] } = useListRecurringQuery(today);
+  const { data: debts = [] } = useListDebtsQuery();
   const format = useCurrencyFormatter();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -46,6 +48,15 @@ export function NotificationsBell() {
         urgent: p.status === "overdue",
         title: p.title,
         text: `${statusLabel(p)} · ${format(p.amount)}`,
+      })),
+    ...debts
+      .filter((d) => d.repaid < d.amount && d.dueDate && Date.parse(d.dueDate) - Date.parse(today) <= SOON_MS)
+      .map((d) => ({
+        key: `debt-${d.id}`,
+        to: "/debts",
+        urgent: d.dueDate! < today,
+        title: d.direction === "I_OWE" ? `Вернуть долг: ${d.person}` : `Должны вернуть: ${d.person}`,
+        text: `${d.dueDate!.split("-").reverse().join(".")} · ${format(d.amount - d.repaid)}`,
       })),
   ];
 

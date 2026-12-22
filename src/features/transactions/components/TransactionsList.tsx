@@ -68,9 +68,11 @@ export function TransactionsList({ transactions, accounts, onEdit, onDelete }: T
                   {format(tx.amount)}
                 </span>
                 <div className={styles.actions}>
-                  <button className={styles.editButton} title="Изменить" onClick={() => onEdit(tx)}>
-                    <Pencil size={14} />
-                  </button>
+                  {!tx.isDebt && (
+                    <button className={styles.editButton} title="Изменить" onClick={() => onEdit(tx)}>
+                      <Pencil size={14} />
+                    </button>
+                  )}
                   <button className={styles.deleteButton} title="Удалить" onClick={() => onDelete(tx)}>
                     <X size={14} />
                   </button>

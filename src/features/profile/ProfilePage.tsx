@@ -2,6 +2,7 @@ import { useGetProfileQuery } from "../../api/profileApi";
 import { AvatarUploader } from "./components/AvatarUploader";
 import { ProfileForm } from "./components/ProfileForm";
 import { ThemeToggle } from "./components/ThemeToggle";
+import { ExportCard } from "./components/ExportCard";
 import { Card } from "../../components/ui/Card";
 import { Spinner } from "../../components/ui/Spinner";
 import { ErrorState } from "../../components/ui/ErrorState";
@@ -29,6 +30,10 @@ export function ProfilePage() {
         <Card className={styles.card}>
           <h3>Оформление</h3>
           <ThemeToggle />
+        </Card>
+        <Card className={styles.card}>
+          <h3>Мои данные</h3>
+          <ExportCard />
         </Card>
       </div>
     </div>

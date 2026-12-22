@@ -31,6 +31,6 @@ const baseQueryWithReauth: BaseQueryFn<string | FetchArgs, unknown, FetchBaseQue
 export const baseApi = createApi({
   reducerPath: "api",
   baseQuery: baseQueryWithReauth,
-  tagTypes: ["Account", "Transaction", "Dashboard", "Statistics", "Profile", "Recurring", "Limits"],
+  tagTypes: ["Account", "Transaction", "Dashboard", "Statistics", "Profile", "Recurring", "Limits", "Debts"],
   endpoints: () => ({}),
 });
