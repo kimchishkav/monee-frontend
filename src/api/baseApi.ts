@@ -5,6 +5,8 @@ import type { RootState } from "../app/store";
 
 const rawBaseQuery = fetchBaseQuery({
   baseUrl: import.meta.env.VITE_API_BASE_URL ?? "http://localhost:4000/api",
+  // Without a limit a hung server would leave the spinner up forever.
+  timeout: 20_000,
   prepareHeaders: (headers, { getState }) => {
     const token = (getState() as RootState).auth.token;
     if (token) {

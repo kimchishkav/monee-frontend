@@ -4,13 +4,14 @@ import { ProfileForm } from "./components/ProfileForm";
 import { ThemeToggle } from "./components/ThemeToggle";
 import { Card } from "../../components/ui/Card";
 import { Spinner } from "../../components/ui/Spinner";
+import { ErrorState } from "../../components/ui/ErrorState";
 import styles from "./ProfilePage.module.css";
 
 export function ProfilePage() {
-  const { data: user, isLoading } = useGetProfileQuery();
+  const { data: user, isError, refetch } = useGetProfileQuery();
 
-  if (isLoading || !user) {
-    return <Spinner />;
+  if (!user) {
+    return isError ? <ErrorState onRetry={refetch} /> : <Spinner />;
   }
 
   return (

@@ -8,6 +8,7 @@ import { ExpensesByDayChart } from "./components/ExpensesByDayChart";
 import { LastTransactionsList } from "./components/LastTransactionsList";
 import { SpendingLimitBanner } from "./components/SpendingLimitBanner";
 import { StatCard } from "../../components/ui/StatCard";
+import { ErrorState } from "../../components/ui/ErrorState";
 import { Spinner } from "../../components/ui/Spinner";
 import styles from "./DashboardPage.module.css";
 
@@ -22,12 +23,12 @@ function ChangeSubtitle({ value }: { value: number | null }) {
 }
 
 export function DashboardPage() {
-  const { data, isLoading } = useGetDashboardQuery();
+  const { data, isError, refetch } = useGetDashboardQuery();
   const { data: accounts } = useListAccountsQuery();
   const format = useCurrencyFormatter();
 
-  if (isLoading || !data) {
-    return <Spinner />;
+  if (!data) {
+    return isError ? <ErrorState onRetry={refetch} /> : <Spinner />;
   }
 
   const activeCount = accounts?.filter((a) => !a.isFrozen).length ?? 0;

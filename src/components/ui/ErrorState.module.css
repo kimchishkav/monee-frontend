@@ -1,0 +1,19 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: var(--space-5) var(--space-3);
+  color: var(--color-text-secondary);
+}
+
+.title {
+  font-weight: 700;
+  color: var(--color-text);
+  margin: var(--space-3) 0 var(--space-1);
+}
+
+.description {
+  margin: 0 0 var(--space-3);
+  font-size: 0.9rem;
+}
