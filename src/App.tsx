@@ -14,6 +14,7 @@ import { ConverterPage } from "./features/converter/ConverterPage";
 import { PaymentsPage } from "./features/payments/PaymentsPage";
 import { LimitsPage } from "./features/limits/LimitsPage";
 import { DebtsPage } from "./features/debts/DebtsPage";
+import { ShoppingPage } from "./features/shopping/ShoppingPage";
 
 export default function App() {
   useTheme();
@@ -33,6 +34,7 @@ export default function App() {
           <Route path="/payments" element={<PaymentsPage />} />
           <Route path="/limits" element={<LimitsPage />} />
           <Route path="/debts" element={<DebtsPage />} />
+          <Route path="/shopping" element={<ShoppingPage />} />
           <Route path="/statistics" element={<StatisticsPage />} />
           <Route path="/converter" element={<ConverterPage />} />
           <Route path="/profile" element={<ProfilePage />} />

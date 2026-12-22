@@ -4,6 +4,7 @@ import { transactionsApi } from "../../api/transactionsApi";
 import { recurringApi, localToday } from "../../api/recurringApi";
 import { debtsApi } from "../../api/debtsApi";
 import { limitsApi } from "../../api/limitsApi";
+import { shoppingApi } from "../../api/shoppingApi";
 import { ACCOUNT_TYPE_LABELS } from "../../constants/accountTypes";
 import type { Transaction } from "../../types/models";
 
@@ -38,12 +39,13 @@ async function allTransactions(dispatch: AppDispatch): Promise<Transaction[]> {
 }
 
 export async function exportToExcel(dispatch: AppDispatch) {
-  const [accounts, transactions, payments, debts, limits, { default: writeExcel }] = await Promise.all([
+  const [accounts, transactions, payments, debts, limits, shopping, { default: writeExcel }] = await Promise.all([
     dispatch(accountsApi.endpoints.listAccounts.initiate(undefined, fresh)).unwrap(),
     allTransactions(dispatch),
     dispatch(recurringApi.endpoints.listRecurring.initiate(localToday(), fresh)).unwrap(),
     dispatch(debtsApi.endpoints.listDebts.initiate(undefined, fresh)).unwrap(),
     dispatch(limitsApi.endpoints.listLimits.initiate(undefined, fresh)).unwrap(),
+    dispatch(shoppingApi.endpoints.listShopping.initiate(undefined, fresh)).unwrap(),
     // Loaded only when someone actually exports.
     import("write-excel-file/browser"),
   ]);
@@ -97,6 +99,11 @@ export async function exportToExcel(dispatch: AppDispatch) {
         { type: Number, value: p.paidCount },
         text(p.totalPayments === null ? "без срока" : String(p.totalPayments)),
       ]),
+    ),
+    sheet(
+      "Покупки",
+      ["Что купить", "Сумма", "Куплено"],
+      shopping.map((i) => [text(i.title), money(i.amount), text(i.boughtAt ? "да" : "нет")]),
     ),
     sheet(
       "Лимиты",

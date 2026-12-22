@@ -23,7 +23,7 @@ export function ExportCard() {
 
   return (
     <>
-      <p>Операции, счета, долги, платежи и лимиты одним файлом Excel.</p>
+      <p>Операции, счета, долги, платежи, покупки и лимиты одним файлом Excel.</p>
       <Button variant="secondary" onClick={handleExport} disabled={busy}>
         <Download size={16} /> {busy ? "Готовим файл..." : "Скачать Excel"}
       </Button>
