@@ -24,7 +24,11 @@
     flex-direction: column;
   }
 
-  /* Leave room for the bottom menu. */
+  /* Leave room for the fixed header and the bottom menu. */
+  .main {
+    padding-top: calc(57px + env(safe-area-inset-top));
+  }
+
   .content {
     padding: var(--space-3) var(--space-3) calc(160px + env(safe-area-inset-bottom));
   }
