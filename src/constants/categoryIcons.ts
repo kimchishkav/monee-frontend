@@ -13,6 +13,7 @@ import {
   RefreshCcw,
   Repeat,
   Shirt,
+  ShoppingBag,
   Sparkles,
   UtensilsCrossed,
   Wallet,
@@ -45,6 +46,7 @@ const CATEGORY_ICONS: Record<string, CategoryIcon> = {
   Подарок: { icon: Gift, bg: "var(--color-accent-light)", color: "var(--color-accent)" },
   "Проценты по депозиту": { icon: PiggyBank, bg: "var(--color-primary-light)", color: "var(--color-primary)" },
   Долг: { icon: HandCoins, bg: "var(--color-warning-light)", color: "var(--color-warning)" },
+  Маркетплейсы: { icon: ShoppingBag, bg: "var(--color-primary-light)", color: "var(--color-primary)" },
   Прочее: { icon: Package, bg: "var(--color-surface-alt)", color: "var(--color-text-secondary)" },
 };
 

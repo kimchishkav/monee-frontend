@@ -2,6 +2,7 @@ import { Outlet } from "react-router-dom";
 import { Sidebar } from "./Sidebar";
 import { MobileNav } from "./MobileNav";
 import { QuickAdd } from "./QuickAdd";
+import { LimitWatcher } from "./LimitWatcher";
 import { Topbar } from "./Topbar";
 import styles from "./AppLayout.module.css";
 
@@ -16,6 +17,7 @@ export function AppLayout() {
         </main>
       </div>
       <QuickAdd />
+      <LimitWatcher />
       <MobileNav />
     </div>
   );

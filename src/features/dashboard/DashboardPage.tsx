@@ -8,6 +8,7 @@ import { ExpensesByDayChart } from "./components/ExpensesByDayChart";
 import { LastTransactionsList } from "./components/LastTransactionsList";
 import { SpendingLimitBanner } from "./components/SpendingLimitBanner";
 import { UpcomingPayments } from "./components/UpcomingPayments";
+import { LimitAlerts } from "./components/LimitAlerts";
 import { StatCard } from "../../components/ui/StatCard";
 import { ErrorState } from "../../components/ui/ErrorState";
 import { Spinner } from "../../components/ui/Spinner";
@@ -42,6 +43,8 @@ export function DashboardPage() {
       {data.spendingLimitExceeded && data.spendingLimit !== null && (
         <SpendingLimitBanner currentMonthExpense={data.currentMonthExpense} spendingLimit={data.spendingLimit} />
       )}
+
+      <LimitAlerts />
 
       <div className={styles.statsGrid}>
         <StatCard

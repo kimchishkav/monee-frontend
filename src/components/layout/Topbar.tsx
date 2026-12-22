@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Bell, ChevronDown, ChevronRight, Heart, LogOut, Settings } from "lucide-react";
+import { ChevronDown, ChevronRight, Heart, LogOut, Settings } from "lucide-react";
 import { useAppDispatch, useAppSelector } from "../../app/hooks";
 import { loggedOut } from "../../features/auth/authSlice";
 import { baseApi } from "../../api/baseApi";
+import { NotificationsBell } from "./NotificationsBell";
 import styles from "./Topbar.module.css";
 
 export function Topbar() {
@@ -34,9 +35,7 @@ export function Topbar() {
       <div className={styles.logo}>
         <Heart size={20} fill="var(--color-accent)" strokeWidth={0} /> monee
       </div>
-      <button className={styles.bell} type="button" aria-label="Уведомления">
-        <Bell size={18} />
-      </button>
+      <NotificationsBell />
 
       <div className={styles.menuWrapper} ref={menuRef}>
         <button className={styles.trigger} type="button" onClick={() => setMenuOpen((v) => !v)}>
