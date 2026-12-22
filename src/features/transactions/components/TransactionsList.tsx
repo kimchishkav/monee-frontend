@@ -1,4 +1,4 @@
-import { ArrowRight, X } from "lucide-react";
+import { ArrowRight, Pencil, X } from "lucide-react";
 import type { Account, Transaction } from "../../../types/models";
 import { useCurrencyFormatter } from "../../../hooks/useCurrencyFormatter";
 import { getCategoryIcon } from "../../../constants/categoryIcons";
@@ -8,6 +8,7 @@ import styles from "./TransactionsList.module.css";
 interface TransactionsListProps {
   transactions: Transaction[];
   accounts: Account[];
+  onEdit: (transaction: Transaction) => void;
   onDelete: (transaction: Transaction) => void;
 }
 
@@ -28,7 +29,7 @@ function groupByDate(transactions: Transaction[]): [string, Transaction[]][] {
   return Array.from(groups.entries());
 }
 
-export function TransactionsList({ transactions, accounts, onDelete }: TransactionsListProps) {
+export function TransactionsList({ transactions, accounts, onEdit, onDelete }: TransactionsListProps) {
   const format = useCurrencyFormatter();
   const accountName = (id: number) => accounts.find((a) => a.id === id)?.name ?? `#${id}`;
   const groups = groupByDate(transactions);
@@ -66,9 +67,14 @@ export function TransactionsList({ transactions, accounts, onDelete }: Transacti
                   {tx.type === "EXPENSE" ? "-" : tx.type === "INCOME" ? "+" : ""}
                   {format(tx.amount)}
                 </span>
-                <button className={styles.deleteButton} title="Удалить" onClick={() => onDelete(tx)}>
-                  <X size={14} />
-                </button>
+                <div className={styles.actions}>
+                  <button className={styles.editButton} title="Изменить" onClick={() => onEdit(tx)}>
+                    <Pencil size={14} />
+                  </button>
+                  <button className={styles.deleteButton} title="Удалить" onClick={() => onDelete(tx)}>
+                    <X size={14} />
+                  </button>
+                </div>
               </div>
             );
           })}

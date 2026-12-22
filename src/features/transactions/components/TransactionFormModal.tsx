@@ -1,8 +1,9 @@
-import { useEffect, useState, type FormEvent } from "react";
-import type { TransactionType } from "../../../types/models";
+import { useState, type FormEvent } from "react";
+import type { Transaction, TransactionType } from "../../../types/models";
 import { EXPENSE_CATEGORIES, INCOME_CATEGORIES } from "../../../constants/categories";
 import { useListAccountsQuery } from "../../../api/accountsApi";
-import { useCreateTransactionMutation } from "../../../api/transactionsApi";
+import { useCreateTransactionMutation, useUpdateTransactionMutation } from "../../../api/transactionsApi";
+import { localToday } from "../../../api/recurringApi";
 import { getErrorMessage } from "../../../api/getErrorMessage";
 import { Modal } from "../../../components/ui/Modal";
 import { Input } from "../../../components/ui/Input";
@@ -12,7 +13,8 @@ import { useToast } from "../../../components/ui/Toast";
 import styles from "./TransactionFormModal.module.css";
 
 interface TransactionFormModalProps {
-  open: boolean;
+  /** Pass a transaction to edit it, leave empty to create one. */
+  transaction?: Transaction | null;
   onClose: () => void;
 }
 
@@ -22,68 +24,74 @@ const TYPE_LABELS: Record<TransactionType, string> = {
   TRANSFER: "Перевод",
 };
 
-export function TransactionFormModal({ open, onClose }: TransactionFormModalProps) {
-  const { data: accounts } = useListAccountsQuery();
-  const activeAccounts = (accounts ?? []).filter((a) => !a.isFrozen);
+const categoriesFor = (type: TransactionType): readonly string[] =>
+  type === "INCOME" ? INCOME_CATEGORIES : EXPENSE_CATEGORIES;
 
-  const [type, setType] = useState<TransactionType>("EXPENSE");
-  const [amount, setAmount] = useState("");
-  const [accountId, setAccountId] = useState<number | null>(null);
-  const [toAccountId, setToAccountId] = useState<number | null>(null);
-  const [category, setCategory] = useState("");
-  const [note, setNote] = useState("");
-  const [date, setDate] = useState(() => new Date().toISOString().slice(0, 10));
+function toLocalDate(iso: string): string {
+  const date = new Date(iso);
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
 
-  const [createTransaction, { isLoading, error }] = useCreateTransactionMutation();
+/** Mounted only while open, so the state starts fresh every time. */
+export function TransactionFormModal({ transaction, onClose }: TransactionFormModalProps) {
+  const { data: accounts = [] } = useListAccountsQuery();
+  // Frozen accounts are offered only if the edited transaction already uses them.
+  const options = accounts.filter(
+    (a) => !a.isFrozen || a.id === transaction?.accountId || a.id === transaction?.toAccountId,
+  );
+  const initialDate = transaction ? toLocalDate(transaction.date) : localToday();
+
+  const [type, setType] = useState<TransactionType>(transaction?.type ?? "EXPENSE");
+  const [amount, setAmount] = useState(transaction ? String(transaction.amount) : "");
+  const [pickedAccountId, setAccountId] = useState(transaction?.accountId);
+  const [toAccountId, setToAccountId] = useState(transaction?.toAccountId ?? undefined);
+  const [category, setCategory] = useState<string>(transaction?.category ?? EXPENSE_CATEGORIES[0]);
+  const [note, setNote] = useState(transaction?.note ?? "");
+  const [date, setDate] = useState(initialDate);
+  const accountId = pickedAccountId ?? options[0]?.id;
+
+  const [createTransaction, createState] = useCreateTransactionMutation();
+  const [updateTransaction, updateState] = useUpdateTransactionMutation();
   const { showToast } = useToast();
+  const error = createState.error ?? updateState.error;
+  const isLoading = createState.isLoading || updateState.isLoading;
 
-  useEffect(() => {
-    if (open) {
-      setType("EXPENSE");
-      setAmount("");
-      setAccountId(activeAccounts[0]?.id ?? null);
-      setToAccountId(null);
-      setCategory(EXPENSE_CATEGORIES[0]);
-      setNote("");
-      setDate(new Date().toISOString().slice(0, 10));
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
-
-  useEffect(() => {
-    if (type === "EXPENSE") setCategory(EXPENSE_CATEGORIES[0]);
-    else if (type === "INCOME") setCategory(INCOME_CATEGORIES[0]);
-    else setCategory("");
-  }, [type]);
+  function changeType(next: TransactionType) {
+    setType(next);
+    if (next !== "TRANSFER" && !categoriesFor(next).includes(category)) setCategory(categoriesFor(next)[0]);
+  }
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     if (!accountId) return;
+    const fields = {
+      type,
+      amount: Number(amount),
+      accountId,
+      toAccountId: type === "TRANSFER" ? toAccountId : undefined,
+      category: type === "TRANSFER" ? undefined : category,
+      note: note || undefined,
+      // An untouched date is not sent, so the original time of day is kept.
+      date: date && date !== initialDate ? new Date(`${date}T12:00:00`).toISOString() : undefined,
+    };
     try {
-      await createTransaction({
-        type,
-        amount: Number(amount),
-        accountId,
-        toAccountId: type === "TRANSFER" ? (toAccountId ?? undefined) : undefined,
-        category: type === "TRANSFER" ? undefined : category,
-        note: note || undefined,
-        date: date ? new Date(date).toISOString() : undefined,
-      }).unwrap();
-      showToast("Операция добавлена");
+      if (transaction) await updateTransaction({ id: transaction.id, ...fields }).unwrap();
+      else await createTransaction(fields).unwrap();
+      showToast(transaction ? "Операция изменена" : "Операция добавлена");
       onClose();
     } catch {
       // error surfaced below
     }
   }
 
-  const transferTargets = activeAccounts.filter((a) => a.id !== accountId);
-
   return (
-    <Modal open={open} onClose={onClose} title="Новая операция">
+    <Modal open onClose={onClose} title={transaction ? "Изменить операцию" : "Новая операция"}>
       <form className={styles.form} onSubmit={handleSubmit}>
         {error && <div className={styles.error}>{getErrorMessage(error)}</div>}
+        {options.length === 0 && <div className={styles.error}>Сначала создайте счёт в разделе «Счета».</div>}
 
-        <Select id="tx-type" label="Тип" value={type} onChange={(e) => setType(e.target.value as TransactionType)}>
+        <Select id="tx-type" label="Тип" value={type} onChange={(e) => changeType(e.target.value as TransactionType)}>
           {(["EXPENSE", "INCOME", "TRANSFER"] as TransactionType[]).map((t) => (
             <option key={t} value={t}>
               {TYPE_LABELS[t]}
@@ -94,6 +102,7 @@ export function TransactionFormModal({ open, onClose }: TransactionFormModalProp
         <Input
           id="tx-amount"
           type="number"
+          inputMode="decimal"
           step="0.01"
           min="0.01"
           label="Сумма"
@@ -108,7 +117,7 @@ export function TransactionFormModal({ open, onClose }: TransactionFormModalProp
           value={accountId ?? ""}
           onChange={(e) => setAccountId(Number(e.target.value))}
         >
-          {activeAccounts.map((a) => (
+          {options.map((a) => (
             <option key={a.id} value={a.id}>
               {a.name}
             </option>
@@ -126,17 +135,19 @@ export function TransactionFormModal({ open, onClose }: TransactionFormModalProp
             <option value="" disabled>
               Выберите счёт
             </option>
-            {transferTargets.map((a) => (
-              <option key={a.id} value={a.id}>
-                {a.name}
-              </option>
-            ))}
+            {options
+              .filter((a) => a.id !== accountId)
+              .map((a) => (
+                <option key={a.id} value={a.id}>
+                  {a.name}
+                </option>
+              ))}
           </Select>
         )}
 
         {type !== "TRANSFER" && (
           <Select id="tx-category" label="Категория" value={category} onChange={(e) => setCategory(e.target.value)}>
-            {(type === "EXPENSE" ? EXPENSE_CATEGORIES : INCOME_CATEGORIES).map((c) => (
+            {categoriesFor(type).map((c) => (
               <option key={c} value={c}>
                 {c}
               </option>
@@ -148,7 +159,7 @@ export function TransactionFormModal({ open, onClose }: TransactionFormModalProp
         <Input id="tx-note" label="Заметка" value={note} onChange={(e) => setNote(e.target.value)} />
 
         <Button type="submit" disabled={isLoading || !accountId}>
-          {isLoading ? "Сохраняем..." : "Добавить"}
+          {isLoading ? "Сохраняем..." : transaction ? "Сохранить" : "Добавить"}
         </Button>
       </form>
     </Modal>

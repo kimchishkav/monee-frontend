@@ -1,6 +1,6 @@
 .container {
   position: fixed;
-  bottom: var(--space-4);
+  bottom: 96px;
   right: var(--space-4);
   display: flex;
   flex-direction: column;
@@ -29,6 +29,6 @@
   .container {
     left: var(--space-3);
     right: var(--space-3);
-    bottom: calc(88px + env(safe-area-inset-bottom));
+    bottom: calc(150px + env(safe-area-inset-bottom));
   }
 }

@@ -1,0 +1,29 @@
+.button {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: none;
+  border-radius: 50%;
+  background: var(--color-accent);
+  color: #fff;
+  box-shadow: var(--shadow-pop);
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--color-accent-hover);
+}
+
+/* Sits above the bottom menu on phones. */
+@media (max-width: 720px) {
+  .button {
+    right: var(--space-3);
+    bottom: calc(82px + env(safe-area-inset-bottom));
+  }
+}

@@ -23,7 +23,8 @@ export function TransactionsPage() {
   const [deleteTransaction] = useDeleteTransactionMutation();
   const { showToast } = useToast();
 
-  const [formOpen, setFormOpen] = useState(false);
+  // undefined: closed, null: creating
+  const [editing, setEditing] = useState<Transaction | null | undefined>(undefined);
   const [deleteTarget, setDeleteTarget] = useState<Transaction | null>(null);
 
   async function handleDelete() {
@@ -44,7 +45,7 @@ export function TransactionsPage() {
     <div>
       <div className={styles.header}>
         <h1>Операции</h1>
-        <Button onClick={() => setFormOpen(true)}>
+        <Button onClick={() => setEditing(null)}>
           <Plus size={16} /> Новая операция
         </Button>
       </div>
@@ -59,7 +60,7 @@ export function TransactionsPage() {
 
       {!isLoading && data && data.data.length > 0 && (
         <>
-          <TransactionsList transactions={data.data} accounts={accounts ?? []} onDelete={setDeleteTarget} />
+          <TransactionsList transactions={data.data} accounts={accounts ?? []} onEdit={setEditing} onDelete={setDeleteTarget} />
           {totalPages > 1 && (
             <div className={styles.pagination}>
               <Button
@@ -84,7 +85,9 @@ export function TransactionsPage() {
         </>
       )}
 
-      <TransactionFormModal open={formOpen} onClose={() => setFormOpen(false)} />
+      {editing !== undefined && (
+        <TransactionFormModal transaction={editing} onClose={() => setEditing(undefined)} />
+      )}
 
       <ConfirmDialog
         open={Boolean(deleteTarget)}
