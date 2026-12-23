@@ -2,6 +2,7 @@ import { Outlet } from "react-router-dom";
 import { Sidebar } from "./Sidebar";
 import { MobileNav } from "./MobileNav";
 import { QuickAdd } from "./QuickAdd";
+import { PullToRefresh } from "./PullToRefresh";
 import { LimitWatcher } from "./LimitWatcher";
 import { SessionRefresher } from "./SessionRefresher";
 import { Topbar } from "./Topbar";
@@ -17,6 +18,7 @@ export function AppLayout() {
           <Outlet />
         </main>
       </div>
+      <PullToRefresh />
       <QuickAdd />
       <LimitWatcher />
       <SessionRefresher />

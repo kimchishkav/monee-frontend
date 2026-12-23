@@ -12,6 +12,7 @@ export const currencyApi = baseApi.injectEndpoints({
     getRates: builder.query<RatesResponse, ConverterCurrency>({
       query: (base) => ({ url: "/currency/rates", params: { base } }),
       transformResponse: (response: { data: RatesResponse }) => response.data,
+      providesTags: ["Rates"],
     }),
   }),
 });
