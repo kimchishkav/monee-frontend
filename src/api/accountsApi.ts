@@ -50,6 +50,10 @@ export const accountsApi = baseApi.injectEndpoints({
         "Statistics",
       ],
     }),
+    setDefaultAccount: builder.mutation<void, number | null>({
+      query: (accountId) => ({ url: "/accounts/default", method: "PUT", body: { accountId } }),
+      invalidatesTags: [{ type: "Account", id: "LIST" }],
+    }),
     freezeAccount: builder.mutation<Account, number>({
       query: (id) => ({ url: `/accounts/${id}/freeze`, method: "POST" }),
       invalidatesTags: [{ type: "Account", id: "LIST" }, "Dashboard"],
@@ -76,5 +80,6 @@ export const {
   useUpdateAccountMutation,
   useDeleteAccountMutation,
   useFreezeAccountMutation,
+  useSetDefaultAccountMutation,
   useUnfreezeAccountMutation,
 } = accountsApi;

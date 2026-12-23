@@ -8,6 +8,9 @@ import { Input } from "../../components/ui/Input";
 import { Select } from "../../components/ui/Select";
 import { Button } from "../../components/ui/Button";
 import { useToast } from "../../components/ui/Toast";
+import { preferredAccountId } from "../accounts/defaultAccount";
+import { ItemFields } from "./ShoppingFields";
+import { toRequest, type ItemValues } from "./itemValues";
 import styles from "../accounts/components/AccountFormModal.module.css";
 
 interface ItemFormProps {
@@ -23,7 +26,7 @@ export function BuyForm({ item, onClose }: ItemFormProps) {
   const [category, setCategory] = useState("Прочее");
   const [buy, { isLoading, error }] = useBuyShoppingMutation();
   const { showToast } = useToast();
-  const accountId = picked ?? active[0]?.id;
+  const accountId = picked ?? preferredAccountId(active);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
@@ -80,15 +83,19 @@ export function BuyForm({ item, onClose }: ItemFormProps) {
   );
 }
 
-export function EditItemForm({ item, onClose }: ItemFormProps) {
-  const [title, setTitle] = useState(item.title);
-  const [amount, setAmount] = useState(String(item.amount));
+export function EditItemForm({ item, stores, onClose }: ItemFormProps & { stores: string[] }) {
+  const [values, setValues] = useState<ItemValues>({
+    title: item.title,
+    store: item.store ?? "",
+    quantity: String(item.quantity),
+    amount: String(item.amount),
+  });
   const [update, { isLoading, error }] = useUpdateShoppingMutation();
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();
     try {
-      await update({ id: item.id, title, amount: Number(amount) }).unwrap();
+      await update({ id: item.id, ...toRequest(values) }).unwrap();
       onClose();
     } catch {
       // error shown in the form
@@ -100,18 +107,7 @@ export function EditItemForm({ item, onClose }: ItemFormProps) {
       <form className={styles.form} onSubmit={handleSubmit}>
         {error && <div className={styles.error}>{getErrorMessage(error)}</div>}
         {item.boughtAt && <p>Расход и баланс счёта пересчитаются.</p>}
-        <Input id="item-title" label="Что купить" value={title} onChange={(e) => setTitle(e.target.value)} required />
-        <Input
-          id="item-amount"
-          type="number"
-          inputMode="decimal"
-          step="0.01"
-          min="0.01"
-          label="Сумма"
-          value={amount}
-          onChange={(e) => setAmount(e.target.value)}
-          required
-        />
+        <ItemFields idPrefix="item" values={values} onChange={setValues} stores={stores} />
         <Button type="submit" disabled={isLoading}>
           Сохранить
         </Button>

@@ -7,6 +7,7 @@ import { Input } from "../../../components/ui/Input";
 import { Select } from "../../../components/ui/Select";
 import { Button } from "../../../components/ui/Button";
 import { useToast } from "../../../components/ui/Toast";
+import { preferredAccountId } from "../../accounts/defaultAccount";
 import styles from "../../accounts/components/AccountFormModal.module.css";
 
 interface PayDialogProps {
@@ -19,7 +20,7 @@ export function PayDialog({ payment, accounts, onClose }: PayDialogProps) {
   const active = accounts.filter((a) => !a.isFrozen);
   const [amount, setAmount] = useState(String(payment.amount));
   const [accountId, setAccountId] = useState(
-    active.find((a) => a.id === payment.accountId)?.id ?? active[0]?.id,
+    active.find((a) => a.id === payment.accountId)?.id ?? preferredAccountId(active),
   );
   const [pay, { isLoading, error }] = usePayRecurringMutation();
   const { showToast } = useToast();

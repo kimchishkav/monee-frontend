@@ -25,7 +25,8 @@ export function AccountRow({ account, onEdit, onDelete, onFreeze, onUnfreeze }: 
         <div className={styles.info}>
           <div className={styles.nameLine}>
             <span className={styles.name}>{account.name}</span>
-            {account.isFrozen && <span className={styles.badge}>Заморожен</span>}
+            {account.isDefault && <span className={styles.badge}>Основной</span>}
+          {account.isFrozen && <span className={styles.badge}>Заморожен</span>}
           </div>
           <div className={styles.type}>
             {ACCOUNT_TYPE_LABELS[account.type]}

@@ -13,6 +13,7 @@ import { Input } from "../../../components/ui/Input";
 import { Select } from "../../../components/ui/Select";
 import { Button } from "../../../components/ui/Button";
 import { useToast } from "../../../components/ui/Toast";
+import { preferredAccountId } from "../../accounts/defaultAccount";
 import styles from "../../accounts/components/AccountFormModal.module.css";
 
 interface PaymentFormModalProps {
@@ -26,7 +27,7 @@ export function PaymentFormModal({ payment, accounts, onClose }: PaymentFormModa
   const [title, setTitle] = useState(payment?.title ?? "");
   const [amount, setAmount] = useState(payment ? String(payment.amount) : "");
   const [category, setCategory] = useState(payment?.category ?? "Подписки");
-  const [accountId, setAccountId] = useState(payment?.accountId ?? accounts[0]?.id);
+  const [accountId, setAccountId] = useState(payment?.accountId ?? preferredAccountId(accounts));
   const [day, setDay] = useState(String(payment?.dayOfMonth ?? new Date().getDate()));
   const [installment, setInstallment] = useState(payment ? payment.totalPayments !== null : false);
   const [total, setTotal] = useState(String(payment?.totalPayments ?? 12));

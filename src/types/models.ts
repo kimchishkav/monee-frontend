@@ -18,6 +18,7 @@ export interface Account {
   balance: number;
   notes: string | null;
   isFrozen: boolean;
+  isDefault: boolean;
   createdAt: string;
   updatedAt: string;
 }

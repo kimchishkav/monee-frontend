@@ -102,8 +102,15 @@ export async function exportToExcel(dispatch: AppDispatch) {
     ),
     sheet(
       "Покупки",
-      ["Что купить", "Сумма", "Куплено"],
-      shopping.map((i) => [text(i.title), money(i.amount), text(i.boughtAt ? "да" : "нет")]),
+      ["Что купить", "Где", "Штук", "Сумма", "Куплено", "Счёт"],
+      shopping.map((i) => [
+        text(i.title),
+        text(i.store),
+        { type: Number, value: i.quantity },
+        money(i.amount),
+        i.boughtAt ? day(i.boughtAt) : text("нет"),
+        text(accountName(i.accountId)),
+      ]),
     ),
     sheet(
       "Лимиты",

@@ -10,6 +10,7 @@ import { Input } from "../../../components/ui/Input";
 import { Select } from "../../../components/ui/Select";
 import { Button } from "../../../components/ui/Button";
 import { useToast } from "../../../components/ui/Toast";
+import { preferredAccountId } from "../../accounts/defaultAccount";
 import styles from "./TransactionFormModal.module.css";
 
 interface TransactionFormModalProps {
@@ -49,7 +50,7 @@ export function TransactionFormModal({ transaction, onClose }: TransactionFormMo
   const [category, setCategory] = useState<string>(transaction?.category ?? EXPENSE_CATEGORIES[0]);
   const [note, setNote] = useState(transaction?.note ?? "");
   const [date, setDate] = useState(initialDate);
-  const accountId = pickedAccountId ?? options[0]?.id;
+  const accountId = pickedAccountId ?? preferredAccountId(options);
 
   const [createTransaction, createState] = useCreateTransactionMutation();
   const [updateTransaction, updateState] = useUpdateTransactionMutation();
