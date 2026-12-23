@@ -31,7 +31,7 @@ export function PaymentFormModal({ payment, accounts, onClose }: PaymentFormModa
   const [day, setDay] = useState(String(payment?.dayOfMonth ?? new Date().getDate()));
   const [installment, setInstallment] = useState(payment ? payment.totalPayments !== null : false);
   const [total, setTotal] = useState(String(payment?.totalPayments ?? 12));
-  const [paidBefore, setPaidBefore] = useState(String(payment?.paidBefore ?? 0));
+  const [paidBefore, setPaidBefore] = useState(payment?.paidBefore ? String(payment.paidBefore) : "");
   const [start, setStart] = useState<"now" | "next" | null>(null);
 
   const [create, createState] = useCreateRecurringMutation();
@@ -133,7 +133,6 @@ export function PaymentFormModal({ payment, accounts, onClose }: PaymentFormModa
               label="Уже оплачено месяцев"
               value={paidBefore}
               onChange={(e) => setPaidBefore(e.target.value)}
-              required
             />
           </>
         )}

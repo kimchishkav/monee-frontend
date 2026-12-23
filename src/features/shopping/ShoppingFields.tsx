@@ -1,5 +1,6 @@
 import { Input } from "../../components/ui/Input";
-import type { ItemValues } from "./itemValues";
+import { useCurrencyFormatter } from "../../hooks/useCurrencyFormatter";
+import { unitsOf, withAmount, withQuantity, type ItemValues } from "./itemValues";
 
 interface ItemFieldsProps {
   idPrefix: string;
@@ -10,6 +11,8 @@ interface ItemFieldsProps {
 }
 
 export function ItemFields({ idPrefix, values, onChange, stores }: ItemFieldsProps) {
+  const format = useCurrencyFormatter();
+  const units = unitsOf(values.quantity);
   const set = (patch: Partial<ItemValues>) => onChange({ ...values, ...patch });
 
   return (
@@ -40,9 +43,9 @@ export function ItemFields({ idPrefix, values, onChange, stores }: ItemFieldsPro
         min="1"
         step="1"
         label="Штук"
+        placeholder="1"
         value={values.quantity}
-        onChange={(e) => set({ quantity: e.target.value })}
-        required
+        onChange={(e) => onChange(withQuantity(values, e.target.value))}
       />
       <Input
         id={`${idPrefix}-amount`}
@@ -50,9 +53,9 @@ export function ItemFields({ idPrefix, values, onChange, stores }: ItemFieldsPro
         inputMode="decimal"
         step="0.01"
         min="0.01"
-        label="Сумма за всё"
+        label={units > 1 && values.unitPrice !== null ? `Сумма за всё (по ${format(values.unitPrice)})` : "Сумма за всё"}
         value={values.amount}
-        onChange={(e) => set({ amount: e.target.value })}
+        onChange={(e) => onChange(withAmount(values, e.target.value))}
         required
       />
     </>

@@ -89,6 +89,7 @@ export function EditItemForm({ item, stores, onClose }: ItemFormProps & { stores
     store: item.store ?? "",
     quantity: String(item.quantity),
     amount: String(item.amount),
+    unitPrice: item.amount / item.quantity,
   });
   const [update, { isLoading, error }] = useUpdateShoppingMutation();
 

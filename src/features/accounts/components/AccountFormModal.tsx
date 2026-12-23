@@ -20,7 +20,7 @@ export function AccountFormModal({ open, onClose, account }: AccountFormModalPro
   const isEdit = Boolean(account);
   const [name, setName] = useState("");
   const [type, setType] = useState<AccountType>("CARD");
-  const [initialBalance, setInitialBalance] = useState("0");
+  const [initialBalance, setInitialBalance] = useState("");
   const [notes, setNotes] = useState("");
 
   const [createAccount, { isLoading: isCreating, error: createError }] = useCreateAccountMutation();
@@ -31,7 +31,8 @@ export function AccountFormModal({ open, onClose, account }: AccountFormModalPro
     if (open) {
       setName(account?.name ?? "");
       setType(account?.type ?? "CARD");
-      setInitialBalance(String(account?.balance ?? 0));
+      // A zero balance is left blank, so there is nothing to erase before typing.
+      setInitialBalance(account?.balance ? String(account.balance) : "");
       setNotes(account?.notes ?? "");
     }
   }, [open, account]);
@@ -85,7 +86,8 @@ export function AccountFormModal({ open, onClose, account }: AccountFormModalPro
           label={isEdit ? "Баланс" : "Начальный баланс"}
           value={initialBalance}
           onChange={(e) => setInitialBalance(e.target.value)}
-          required
+          // Blank means zero; an existing balance must not be wiped by accident.
+          required={Boolean(account?.balance)}
         />
         <Input id="account-notes" label="Заметки" value={notes} onChange={(e) => setNotes(e.target.value)} />
         <Button type="submit" disabled={isLoading}>
